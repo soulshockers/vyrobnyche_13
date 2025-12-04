@@ -24,12 +24,3 @@ class Shape(ABC):
     @classmethod
     def description(cls):
         return f"Це клас: {cls.__name__}"
-
-    @classmethod
-    def from_string(cls, t: turtle.Turtle, string: str):
-        parts = [int(p) for p in string.split(',')]
-
-        # Припускаємо перші два як x, y, інші як додаткові параметри
-        x, y = parts[0], parts[1] if len(parts) > 1 else 0
-        other_params = parts[2:] if len(parts) > 2 else []
-        return cls(t, x, y, *other_params)
